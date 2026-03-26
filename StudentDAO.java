@@ -33,9 +33,7 @@ public class StudentDAO{
 
         String query="SELECT * FROM student WHERE id = ?";
         try{
-            Class.forName("com.mysql.cj.jdbc.Driver");
             Connection con=DriverManager.getConnection(url, username, password);
-
             PreparedStatement ps=con.prepareStatement(query);
             ps.setInt(1,id);
 
@@ -84,7 +82,6 @@ public class StudentDAO{
         String query="UPDATE student SET email = ? WHERE id = ?";
 
         try{
-            Class.forName("com.mysql.cj.jdbc.Driver");
             Connection con=DriverManager.getConnection(url,username,password);
 
             PreparedStatement ps=con.prepareStatement(query);
@@ -107,9 +104,7 @@ public class StudentDAO{
         String query="DELETE FROM student WHERE id = ?";
 
         try{
-            Class.forName("com.mysql.cj.jdbc.Driver");
             Connection con=DriverManager.getConnection(url, username, password);
-
             PreparedStatement ps=con.prepareStatement(query);
             ps.setInt(1, id);
             int rows = ps.executeUpdate();
